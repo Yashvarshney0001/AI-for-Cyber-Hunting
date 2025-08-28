@@ -1,0 +1,24 @@
+# Response playbook maps predicted attack type + confidence to actions
+defaults:
+  low_confidence_threshold: 0.65
+  medium_confidence_threshold: 0.80
+
+actions:
+  Normal:
+    default: ["do_nothing"]
+  DoS:
+    low: ["rate_limit_ip"]
+    medium: ["block_ip", "create_ticket"]
+    high: ["block_ip", "isolate_host", "create_ticket"]
+  Probe:
+    low: ["increase_logging"]
+    medium: ["block_ip", "create_ticket"]
+    high: ["block_ip", "scan_host", "create_ticket"]
+  R2L:
+    low: ["increase_logging"]
+    medium: ["reset_credentials", "create_ticket"]
+    high: ["isolate_host", "reset_credentials", "create_ticket"]
+  U2R:
+    low: ["increase_logging"]
+    medium: ["isolate_host", "create_ticket"]
+    high: ["isolate_host", "forensic_snapshot", "create_ticket"]
